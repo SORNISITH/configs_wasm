@@ -1,0 +1,32 @@
+[
+  {
+    "arguments": [
+      "/home/nzvoid/opt/emsdk/upstream/bin/clang",
+      "-target",
+      "wasm32-unknown-emscripten",
+      "-fignore-exceptions",
+      "-mllvm",
+      "-combiner-global-alias-analysis=false",
+      "-mllvm",
+      "-enable-emscripten-sjlj",
+      "-mllvm",
+      "-disable-lsr",
+      "--sysroot=/home/nzvoid/opt/emsdk/upstream/emscripten/cache/sysroot",
+      "-Xclang",
+      "-iwithsysroot/include/fakesdl",
+      "-Xclang",
+      "-iwithsysroot/include/compat",
+      "-Wall",
+      "-Os",
+      "-Iraylib-6.0_webassembly/include",
+      "-DPLATFORM_WEB",
+      "-c",
+      "-o",
+      "/tmp/emscripten_temp_tvjjel6k/main.o",
+      "main.c"
+    ],
+    "directory": "/home/nzvoid/nz_work_space/kh-chess/src",
+    "file": "/home/nzvoid/nz_work_space/kh-chess/src/main.c",
+    "output": "/tmp/emscripten_temp_tvjjel6k/main.o"
+  }
+]

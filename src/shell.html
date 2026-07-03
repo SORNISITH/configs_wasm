@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="EN-us">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <title>Khmer Chess</title>
+    <meta name="title" content="Khmer Chess | Traditional Cambodian Chess Game">
+    <meta name="description" content="Play Khmer Chess online — a traditional Cambodian strategy board game. Built with raylib and WebAssembly for fast browser gameplay. Learn, practice, and enjoy Khmer-style chess.">
+    <meta name="keywords" content="khmer chess, cambodia chess, traditional chess cambodia, board game, strategy game, raylib, webassembly, html5 game, c game, cpp game, online chess variant">
+
+    <!-- TODO:  Here! -->
+    <!-- Open Graph metatags for sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Khmer Chess | Traditional Cambodian Strategy Game">
+    <meta property="og:image:type" content="image/png">
+<!-- todo -->    <meta property="og:image" content="https://your-domain.com/assets/khmer-chess-preview.png">
+    <meta property="og:image:alt" content="Khmer Chess board game preview">
+    <meta property="og:site_name" content="Khmer Chess">
+    <meta property="og:url" content="https://your-domain.com/khmer-chess">
+    <meta property="og:description" content="Play Khmer Chess online — a traditional Cambodian strategy board game built with raylib and WebAssembly.">
+
+    <!-- Twitter metatags for sharing -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@yourhandle">
+    <meta name="twitter:title" content="Khmer Chess | Traditional Cambodian Strategy Game">
+    <meta name="twitter:image" content="https://your-domain.com/assets/khmer-chess-preview.png">
+    <meta name="twitter:image:alt" content="Khmer Chess board game preview">
+    <meta name="twitter:url" content="https://your-domain.com/khmer-chess">
+    <meta name="twitter:description" content="Play Khmer Chess online — a traditional Cambodian strategy board game built with raylib and WebAssembly.">
+    
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="https://www.raylib.com/favicon.ico">
+    <style>
+     canvas.emscripten {
+       border: 1px none;
+     }
+     /* #canvas99 {
+        width: 100%;
+        height: 100%;
+        display: block;
+        } */
+
+    </style>
+    <script type='text/javascript'
+        src="https://cdn.jsdelivr.net/gh/eligrey/FileSaver.js/dist/FileSaver.min.js"> </script>
+    <script type='text/javascript'>
+        function saveFileFromMEMFSToDisk(memoryFSname, localFSname)     // This can be called by C/C++ code
+        {
+            var isSafari = false; // Not supported, navigator.userAgent access is being restricted
+            //var isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+            var data = FS.readFile(memoryFSname);
+            var blob;
+
+            if (isSafari) blob = new Blob([data.buffer], { type: "application/octet-stream" });
+            else blob = new Blob([data.buffer], { type: "application/octet-binary" });
+
+            // NOTE: SaveAsDialog is a browser setting. For example, in Google Chrome,
+            // in Settings/Advanced/Downloads section you have a setting:
+            // 'Ask where to save each file before downloading' - which you can set true/false.
+            // If you enable this setting it would always ask you and bring the SaveAsDialog
+            saveAs(blob, localFSname);
+
+            // Alternative implementation to avoid FileSaver.js
+            //const link = document.createElement("a");
+            //link.href = URL.createObjectURL(blob);
+            //link.download = localFSname;
+            //link.click();
+        }
+    </script>
+</head>
+
+<body>
+      <p>TODO :  Khmer Chess/p>
+      <div style="width:600px; height: 400px;" id="game" >
+        <canvas  class=emscripten id=canvas99 oncontextmenu=event.preventDefault() tabindex=-1></canvas>
+        <p id="output" />
+      </div>
+    
+    
+    <script>
+     var Module = {
+       print: (function () {
+         var element = document.getElementById('output');
+         if (element) element.value = ''; // clear browser cache
+         return function (text) {
+           if (arguments.length > 1) text = Array.prototype.slice.call(arguments).join(' ');
+           console.log(text);
+           if (element) {
+             element.value += text + "\n";
+             element.scrollTop = element.scrollHeight; // focus on bottom
+           }
+         };
+       })(),
+       canvas: (function () {
+         var canvas = document.getElementById('canvas99');
+         return canvas;
+       })()
+     };
+    </script>
+    {{{ SCRIPT }}}
+</body>
+</html>
